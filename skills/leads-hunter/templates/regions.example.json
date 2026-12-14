@@ -1,0 +1,37 @@
+{
+  "_comment": "Optional multi-region sweep configuration. Coordinates are example city centers (source: OpenStreetMap Nominatim).",
+  "regions": {
+    "austin-downtown": {
+      "name": "Austin, TX",
+      "country": "US",
+      "lang": "en",
+      "lat": 30.2672,
+      "lng": -97.7431,
+      "radius_m": 2500
+    },
+    "london-soho": {
+      "name": "London (Soho)",
+      "country": "GB",
+      "lang": "en",
+      "lat": 51.5136,
+      "lng": -0.1365,
+      "radius_m": 1500
+    },
+    "toronto-queen-west": {
+      "name": "Toronto (Queen West)",
+      "country": "CA",
+      "lang": "en",
+      "lat": 43.6476,
+      "lng": -79.4027,
+      "radius_m": 2000
+    },
+    "sydney-surry-hills": {
+      "name": "Sydney (Surry Hills)",
+      "country": "AU",
+      "lang": "en",
+      "lat": -33.8861,
+      "lng": 151.2111,
+      "radius_m": 1800
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "leads-hunter-skill",
+  "version": "1.0.0",
+  "description": "Universal Agent Skill and zero-dependency CLI engine for local B2B lead discovery, qualification, website auditing, deterministic 0-100 scoring, and route planning — compatible with any LLM.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/howzera/leads-hunter-skill#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/howzera/leads-hunter-skill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/howzera/leads-hunter-skill/issues"
+  },
+  "bin": {
+    "leads-hunter-install": "./bin/install.mjs"
+  },
+  "files": [
+    "bin/",
+    "adapters/",
+    "skills/",
+    "install.py",
+    "install.sh",
+    "install.ps1",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "agent-skill",
+    "ai-agent",
+    "b2b-leads",
+    "claude-code",
+    "codex",
+    "cursor",
+    "antigravity",
+    "gemini",
+    "opencode",
+    "openstreetmap",
+    "overpass",
+    "lead-generation",
+    "prospecting"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_comment": "Copy to profile.json and customize for your own business, ICP, target region, and services. Never commit personal credentials.",
+  "seller_role": "independent web & automation studio",
+  "locale": {
+    "language": "en",
+    "region": "US",
+    "currency": "USD"
+  },
+  "services_summary": "high-converting mobile landing pages, online booking integration, automated messaging assistants, and custom workflow automation",
+  "fit_min": 60,
+  "priority_sectors": [
+    "barber shops and hair salons",
+    "beauty, aesthetics, and wellness studios",
+    "dental, medical, and physiotherapy clinics",
+    "gyms and boutique fitness studios",
+    "auto repair and detailing shops",
+    "independent restaurants, pizzerias, and burger shops",
+    "boutique hotels, inns, and chalets",
+    "law, accounting, and engineering firms"
+  ],
+  "secondary_sectors": [
+    "cafes, bakeries, and patisseries",
+    "pet shops and veterinary clinics",
+    "independent opticians and specialty retail",
+    "driving schools and language academies"
+  ],
+  "excluded_chains": [
+    "McDonald's",
+    "Subway",
+    "Starbucks",
+    "Burger King",
+    "Walmart",
+    "Target",
+    "CVS",
+    "Walgreens",
+    "Zara",
+    "H&M",
+    "IKEA",
+    "Carrefour",
+    "Lidl",
+    "Aldi"
+  ],
+  "offers": [
+    "landing_page",
+    "booking_automation",
+    "ai_messaging",
+    "workflow_automation",
+    "custom_dashboard"
+  ]
+}

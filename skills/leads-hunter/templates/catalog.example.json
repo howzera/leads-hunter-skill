@@ -1,0 +1,98 @@
+{
+  "_comment": "Optional seller offer & pricing catalog. The LLM picks offer/package IDs ONLY; price ranges are always sourced deterministically from this file.",
+  "currency": "USD",
+  "offers": {
+    "landing_page": {
+      "name": "High-Conversion Local Landing Page",
+      "pitch": "A fast, mobile-first website designed to turn local search and social traffic into direct inquiries and bookings.",
+      "includes": [
+        "Mobile-first custom design",
+        "Click-to-call and messaging CTA",
+        "Local SEO metadata and speed optimization",
+        "Domain, hosting, and ongoing maintenance"
+      ],
+      "delivery_weeks": 1,
+      "setup_range": { "min": 400, "target": 750, "max": 1500 },
+      "monthly_range": { "min": 20, "target": 35, "max": 60 }
+    },
+    "booking_automation": {
+      "name": "Online Booking & Automated Reminders",
+      "pitch": "Self-service appointment scheduling with automated confirmation and no-show reminders.",
+      "includes": [
+        "24/7 online booking calendar",
+        "Automated appointment reminders",
+        "Reschedule & cancellation workflow"
+      ],
+      "delivery_weeks": 1,
+      "setup_range": { "min": 350, "target": 600, "max": 1200 },
+      "monthly_range": { "min": 25, "target": 45, "max": 80 }
+    },
+    "ai_messaging": {
+      "name": "24/7 AI Messaging Assistant",
+      "pitch": "Instant answers to pricing, hours, and booking questions over official business messaging channels with human handoff.",
+      "includes": [
+        "Trained on verified business services and hours",
+        "24/7 instant qualification and booking capture",
+        "Seamless escalation to human staff",
+        "Official Business Cloud API integration"
+      ],
+      "delivery_weeks": 2,
+      "setup_range": { "min": 700, "target": 1200, "max": 2500 },
+      "monthly_range": { "min": 69, "target": 119, "max": 220 }
+    },
+    "workflow_automation": {
+      "name": "Operations Workflow Automation",
+      "pitch": "Eliminate repetitive quotes, follow-ups, invoicing reminders, and weekly reporting.",
+      "includes": [
+        "Process audit and automation blueprint",
+        "Integrations across existing business tools",
+        "Automated weekly summary report"
+      ],
+      "delivery_weeks": 2,
+      "setup_range": { "min": 600, "target": 1300, "max": 2800 },
+      "monthly_range": { "min": 39, "target": 79, "max": 160 }
+    },
+    "custom_dashboard": {
+      "name": "Custom Operations Portal / Mini-ERP",
+      "pitch": "Clients, schedule, jobs, and cashflow unified in one tailored web workspace.",
+      "includes": [
+        "Tailored operational modules",
+        "Mobile-responsive interface",
+        "Automated backups and support"
+      ],
+      "delivery_weeks": 6,
+      "setup_range": { "min": 2500, "target": 5000, "max": 12000 },
+      "monthly_range": { "min": 89, "target": 159, "max": 320 }
+    }
+  },
+  "packages": [
+    {
+      "id": "presence",
+      "name": "Digital Presence",
+      "offers": ["landing_page"],
+      "setup_range": { "min": 400, "target": 750, "max": 1500 },
+      "monthly_range": { "min": 20, "target": 35, "max": 60 }
+    },
+    {
+      "id": "growth_24_7",
+      "name": "Growth & 24/7 Capture",
+      "offers": ["landing_page", "booking_automation", "ai_messaging"],
+      "setup_range": { "min": 1300, "target": 2100, "max": 4000 },
+      "monthly_range": { "min": 89, "target": 139, "max": 280 }
+    },
+    {
+      "id": "automation_suite",
+      "name": "AI Operations Suite",
+      "offers": ["landing_page", "ai_messaging", "workflow_automation"],
+      "setup_range": { "min": 2200, "target": 3500, "max": 6500 },
+      "monthly_range": { "min": 159, "target": 249, "max": 450 }
+    },
+    {
+      "id": "custom_platform",
+      "name": "Custom Platform",
+      "offers": ["custom_dashboard", "workflow_automation"],
+      "setup_range": { "min": 2800, "target": 5500, "max": 13000 },
+      "monthly_range": { "min": 99, "target": 179, "max": 350 }
+    }
+  ]
+}

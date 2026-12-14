@@ -1,0 +1,29 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local SQLite databases & working exports
+*.db
+*.sqlite
+*.sqlite3
+exports/
+out/
+leads-report.*
+leads-export.*
+profile.json
+catalog.json
+regions.json
+verdicts.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Node / OS / Editor
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

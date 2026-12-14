@@ -1,0 +1,9 @@
+{
+  "name": "leads-hunter",
+  "version": "1.0.0",
+  "description": "Universal B2B local lead discovery, batch LLM triage, SSRF-safe website auditing, deterministic 0-100 scoring, and route planning skill.",
+  "license": "MIT",
+  "skills": [
+    "./skills/leads-hunter"
+  ]
+}
