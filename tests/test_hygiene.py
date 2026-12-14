@@ -28,6 +28,26 @@ class TestRepoHygiene(unittest.TestCase):
         self.assertIn("name: leads-hunter", skill_md)
         self.assertIn("description:", skill_md)
 
+    def test_platform_manifests_for_antigravity_claude_and_codex(self):
+        agy = json.loads((REPO_ROOT / "plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(agy["name"], "leads-hunter")
+        self.assertTrue((REPO_ROOT / agy["logo"]).exists())
+
+        claude_plugin = json.loads((REPO_ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(claude_plugin["name"], "leads-hunter")
+        claude_mkt = json.loads((REPO_ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+        self.assertEqual(claude_mkt["plugins"][0]["name"], "leads-hunter")
+
+        codex_plugin = json.loads((REPO_ROOT / ".codex-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(codex_plugin["name"], "leads-hunter")
+        codex_mkt = json.loads((REPO_ROOT / ".agents" / "plugins" / "marketplace.json").read_text(encoding="utf-8"))
+        self.assertEqual(codex_mkt["plugins"][0]["name"], "leads-hunter")
+
+        openai_yaml = (REPO_ROOT / "skills" / "leads-hunter" / "agents" / "openai.yaml").read_text(encoding="utf-8")
+        self.assertIn('display_name: "Leads Hunter"', openai_yaml)
+        self.assertIn("$leads-hunter", openai_yaml)
+        self.assertFalse((REPO_ROOT / "bin").exists(), "Avoid root bin/ folder for Claude.ai plugin compatibility")
+
     def test_all_json_files_parse_cleanly(self):
         for path in REPO_ROOT.rglob("*.json"):
             if "__pycache__" in path.parts or "node_modules" in path.parts:

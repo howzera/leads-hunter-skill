@@ -15,5 +15,5 @@ Contributions are welcome! Whether you want to add new regional platform fingerp
 ## Common Ways to Contribute
 
 - **Platform fingerprints**: Add verified booking, delivery, CMS, or payment patterns in `skills/leads-hunter/scripts/engine/platforms.py` with unit tests in `tests/test_engine.py`.
-- **LLM installer targets**: Add new agent skill paths to both `install.py` and `bin/install.mjs`, update `README.md`, and add coverage in `tests/test_installer.py`.
+- **LLM installer targets**: Add new agent skill paths to both `install.py` and `scripts/install.mjs`, update `README.md`, and add coverage in `tests/test_installer.py`.
 - **Scoring or route improvements**: Keep all scoring rules deterministic, explainable, and capped at `0–100`.

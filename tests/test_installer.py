@@ -1,4 +1,4 @@
-"""Tests for both Python (`install.py`) and Node.js (`bin/install.mjs`) universal multi-LLM installers."""
+"""Tests for both Python (`install.py`) and Node.js (`scripts/install.mjs`) universal multi-LLM installers."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PY_INSTALLER = REPO_ROOT / "install.py"
-NODE_INSTALLER = REPO_ROOT / "bin" / "install.mjs"
+NODE_INSTALLER = REPO_ROOT / "scripts" / "install.mjs"
 
 
 class TestInstallers(unittest.TestCase):

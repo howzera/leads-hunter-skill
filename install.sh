@@ -26,7 +26,7 @@ run_installer() {
   if command -v python3 >/dev/null 2>&1; then
     exec python3 "${root}/install.py" "$@"
   elif command -v node >/dev/null 2>&1; then
-    exec node "${root}/bin/install.mjs" "$@"
+    exec node "${root}/scripts/install.mjs" "$@"
   else
     echo "Neither python3 nor node was found; installing directly to ~/.agents/skills/leads-hunter" >&2
     local dest="${HOME}/.agents/skills/leads-hunter"

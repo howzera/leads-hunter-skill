@@ -1,0 +1,15 @@
+{
+  "name": "leads-hunter-skill",
+  "interface": {
+    "displayName": "Leads Hunter",
+    "description": "Universal B2B local lead discovery, website auditing, deterministic 0-100 scoring, and route planning plugin."
+  },
+  "plugins": [
+    {
+      "name": "leads-hunter",
+      "version": "1.0.0",
+      "path": "./",
+      "description": "Local B2B lead discovery, batch LLM qualification, SSRF-safe website auditing, deterministic 0-100 scoring, evidence-based outreach drafting, and field-visit route planning."
+    }
+  ]
+}

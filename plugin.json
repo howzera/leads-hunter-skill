@@ -1,0 +1,18 @@
+{
+  "name": "leads-hunter",
+  "displayName": "Leads Hunter",
+  "version": "1.0.0",
+  "description": "Local B2B lead discovery, batch LLM qualification, SSRF-safe website auditing, deterministic 0-100 scoring, evidence-based outreach drafting, and field-visit route planning.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "howzera",
+    "url": "https://github.com/howzera"
+  },
+  "homepage": "https://github.com/howzera/leads-hunter-skill",
+  "repository": "https://github.com/howzera/leads-hunter-skill",
+  "suggestedPrompts": [
+    "Use leads-hunter to sweep independent local businesses within 2.5km of Austin, TX and qualify them.",
+    "Audit websites of qualified leads in ./leads.db and rank the top no-website + Instagram prospects.",
+    "Plan a walking visit route for qualified leads starting at 10:00 and export a Markdown report."
+  ]
+}

@@ -3,13 +3,13 @@
  * Universal multi-LLM installer for the Leads Hunter Agent Skill (zero npm dependencies).
  *
  * Usage:
- *   node bin/install.mjs --list
- *   node bin/install.mjs --detect
- *   node bin/install.mjs --target claude,cursor,antigravity,codex
- *   node bin/install.mjs --target agents --scope project --project-dir ./my-repo
- *   node bin/install.mjs --all
- *   node bin/install.mjs --prompt
- *   node bin/install.mjs --uninstall --all
+ *   node scripts/install.mjs --list
+ *   node scripts/install.mjs --detect
+ *   node scripts/install.mjs --target antigravity,claude,codex
+ *   node scripts/install.mjs --target agents --scope project --project-dir ./my-repo
+ *   node scripts/install.mjs --all
+ *   node scripts/install.mjs --prompt
+ *   node scripts/install.mjs --uninstall --all
  */
 
 import fs from "node:fs";

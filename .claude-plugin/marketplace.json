@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "leads-hunter-skill",
+  "description": "Universal B2B local lead discovery, SSRF-safe website auditing, deterministic 0-100 scoring, and route planning plugin.",
+  "owner": {
+    "name": "howzera",
+    "url": "https://github.com/howzera"
+  },
+  "plugins": [
+    {
+      "name": "leads-hunter",
+      "description": "Local B2B lead discovery, batch LLM qualification, SSRF-safe website auditing, deterministic 0-100 scoring, evidence-based outreach drafting, and field-visit route planning.",
+      "version": "1.0.0",
+      "author": {
+        "name": "howzera",
+        "url": "https://github.com/howzera"
+      },
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/howzera/leads-hunter-skill"
+    }
+  ]
+}

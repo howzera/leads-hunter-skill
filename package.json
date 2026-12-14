@@ -13,10 +13,15 @@
     "url": "https://github.com/howzera/leads-hunter-skill/issues"
   },
   "bin": {
-    "leads-hunter-install": "./bin/install.mjs"
+    "leads-hunter-install": "./scripts/install.mjs"
   },
   "files": [
-    "bin/",
+    "plugin.json",
+    "assets/",
+    ".claude-plugin/",
+    ".codex-plugin/",
+    ".agents/",
+    "scripts/",
     "adapters/",
     "skills/",
     "install.py",

@@ -1,0 +1,13 @@
+{
+  "name": "leads-hunter",
+  "version": "1.0.0",
+  "description": "Local B2B lead discovery, batch LLM qualification, SSRF-safe website auditing, deterministic 0-100 scoring, evidence-based outreach drafting, and field-visit route planning.",
+  "skills": "./skills/",
+  "extensions": {
+    "com.openai": {
+      "presentation": {
+        "icon": "./assets/logo.svg"
+      }
+    }
+  }
+}

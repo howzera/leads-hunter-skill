@@ -4,7 +4,7 @@ Leads Hunter Skill is designed to be transparent, auditable, and safe to install
 
 ## Security Architecture
 
-- **Zero third-party runtime dependencies**: The CLI and engine (`skills/leads-hunter/scripts/`) run exclusively on the Python 3.10+ standard library. Installers (`install.py`, `bin/install.mjs`, `install.sh`, `install.ps1`) also require zero third-party packages.
+- **Zero third-party runtime dependencies**: The CLI and engine (`skills/leads-hunter/scripts/`) run exclusively on the Python 3.10+ standard library. Installers (`install.py`, `scripts/install.mjs`, `install.sh`, `install.ps1`) also require zero third-party packages.
 - **No telemetry or hidden network calls**: Network traffic occurs only when the user or agent explicitly runs a command (`geocode`, `sweep`, `enrich`, `verify-lead`) and contacts only:
   - OpenStreetMap Overpass mirrors and Nominatim (when using OSM discovery/geocoding).
   - Official Google Places API (New) and PageSpeed Insights API (only when explicitly enabled via flags/env).

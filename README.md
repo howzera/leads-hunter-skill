@@ -13,7 +13,7 @@
 
 - [Why Leads Hunter?](#why-leads-hunter)
 - [How It Works (6-Stage Pipeline)](#how-it-works-6-stage-pipeline)
-- [Installation (Any LLM)](#installation-any-llm)
+- [Installation](#installation)
 - [Step-by-Step Walkthrough](#step-by-step-walkthrough)
 - [Customizing for Your Business (ICP & Catalog)](#customizing-for-your-business-icp--catalog)
 - [Deterministic 0–100 Scoring Matrix](#deterministic-0100-scoring-matrix)
@@ -88,17 +88,66 @@ Most local B2B prospecting scripts fail in one of three ways:
 
 ---
 
-## Installation (Any LLM)
+## Installation
 
-Choose whichever method fits your environment:
+### Quick Native Install — Antigravity, Claude Code & OpenAI Codex
 
-### 1. Open Agent Skills CLI (`npx skills`)
+This repository ships official, validator-checked native plugin & skill manifests for all three platforms:
+
+#### Google Antigravity (`agy`)
+Native plugin manifest: [`plugin.json`](./plugin.json) (passes `agy plugin validate --strict`).
+```bash
+git clone https://github.com/howzera/leads-hunter-skill.git
+agy plugin install ./leads-hunter-skill
+```
+Or install as a standalone skill via the universal installer:
+```bash
+python install.py --target antigravity
+```
+
+#### Claude Code (`claude`)
+Native plugin & marketplace manifests: [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json) + [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) (passes `claude plugin validate`).
+
+One-step install inside Claude Code (v2.1.275+):
+```text
+/plugin install leads-hunter --marketplace howzera/leads-hunter-skill
+```
+Or from your terminal:
+```bash
+claude plugin marketplace add howzera/leads-hunter-skill
+claude plugin install leads-hunter@leads-hunter-skill
+```
+
+#### OpenAI Codex (`codex`)
+Native Codex skill metadata ([`skills/leads-hunter/agents/openai.yaml`](./skills/leads-hunter/agents/openai.yaml), passes `quick_validate.py`) + Codex plugin manifests ([`.codex-plugin/plugin.json`](./.codex-plugin/plugin.json), [`.agents/plugins/marketplace.json`](./.agents/plugins/marketplace.json)).
+
+One-step install inside Codex via `$skill-installer`:
+```text
+$skill-installer install https://github.com/howzera/leads-hunter-skill/tree/main/skills/leads-hunter
+```
+Or via CLI:
+```bash
+npx skills add howzera/leads-hunter-skill
+```
+
+#### Install for All Three at Once (Antigravity + Claude + Codex)
+```bash
+git clone https://github.com/howzera/leads-hunter-skill.git
+cd leads-hunter-skill
+python install.py --target antigravity,claude,codex
+```
+
+---
+
+### Other LLMs & Universal Install Methods
+
+#### 1. Open Agent Skills CLI (`npx skills`)
 Works automatically across supported Agent Skills ecosystems:
 ```bash
 npx skills add howzera/leads-hunter-skill
 ```
 
-### 2. One-Line Auto-Detect Installers
+#### 2. One-Line Auto-Detect Installers
 Automatically detects which AI coding agents are installed on your machine (`~/.claude`, `~/.codex`, `~/.cursor`, `~/.gemini`, `~/.opencode`, `~/.copilot`, `~/.codeium`, `~/.cline`, `~/.agents`) and installs the skill cleanly:
 
 **macOS / Linux:**
@@ -112,7 +161,7 @@ $script = Invoke-RestMethod https://raw.githubusercontent.com/howzera/leads-hunt
 & ([scriptblock]::Create($script)) -Detect -Repo "howzera/leads-hunter-skill"
 ```
 
-### 3. Clone & Run Local Installer (Inspect Before Installing — Recommended)
+#### 3. Clone & Run Local Installer (Inspect Before Installing)
 ```bash
 git clone https://github.com/howzera/leads-hunter-skill.git
 cd leads-hunter-skill
@@ -123,15 +172,15 @@ python install.py --detect --dry-run
 # Install into all detected agents
 python install.py --detect
 ```
-*(You can also run `node bin/install.mjs --detect`, `./install.sh --detect`, or `.\install.ps1 -Detect`.)*
+*(You can also run `node scripts/install.mjs --detect`, `./install.sh --detect`, or `.\install.ps1 -Detect`.)*
 
-### 4. Targeted or Project-Scoped Installation
+#### 4. Targeted or Project-Scoped Installation
 ```bash
 # List all supported targets and exact installation paths
 python install.py --list
 
 # Install globally for specific agents only
-python install.py --target claude,cursor,antigravity,codex,opencode
+python install.py --target antigravity,claude,codex,cursor,opencode
 
 # Install inside a specific repository (also copies .cursor/rules/leads-hunter.mdc for Cursor)
 python install.py --target agents,cursor --scope project --project-dir /path/to/your/repo
@@ -146,7 +195,7 @@ python install.py --dir /custom/path/leads-hunter
 python install.py --uninstall --all
 ```
 
-### 5. Web & Chat LLMs (ChatGPT, Claude.ai, Gemini Gems, DeepSeek, Ollama)
+#### 5. Web & Chat LLMs (ChatGPT, Claude.ai, Gemini Gems, DeepSeek, Ollama)
 No local agent required. Print or copy the self-contained system prompt:
 ```bash
 python install.py --prompt
@@ -338,6 +387,15 @@ All commands output clean JSON (except `export --format csv|markdown` when print
 
 ```text
 leads-hunter-skill/
+├── plugin.json                            # Native Google Antigravity plugin manifest
+├── assets/logo.svg                        # Plugin icon (Antigravity / Codex)
+├── .claude-plugin/
+│   ├── plugin.json                        # Native Claude Code plugin manifest
+│   └── marketplace.json                   # Native Claude Code marketplace catalog
+├── .codex-plugin/
+│   └── plugin.json                        # Native OpenAI Codex plugin manifest
+├── .agents/plugins/
+│   └── marketplace.json                   # Native Codex / Agent Plugins catalog
 ├── README.md                              # Documentation & walkthrough
 ├── SECURITY.md                            # Security model & ToS compliance
 ├── CONTRIBUTING.md                        # Contribution guidelines
@@ -347,13 +405,14 @@ leads-hunter-skill/
 ├── install.py                             # Universal Python installer
 ├── install.sh                             # macOS / Linux installer
 ├── install.ps1                            # Windows PowerShell installer
-├── bin/install.mjs                        # Universal Node.js installer
-├── .claude-plugin/plugin.json             # Claude Code plugin manifest
+├── scripts/install.mjs                    # Universal Node.js installer
 ├── adapters/
 │   ├── system-prompt.md                   # Standalone prompt for any web/chat LLM
 │   └── cursor-rule.mdc                    # Cursor rule adapter
 ├── skills/leads-hunter/                   # Self-contained installable skill folder
 │   ├── SKILL.md                           # Canonical Agent Skill instructions
+│   ├── agents/openai.yaml                 # Native OpenAI Codex skill UI metadata
+│   ├── assets/logo.svg                    # Skill icon
 │   ├── references/                        # Progressive-disclosure reference guides
 │   ├── templates/                         # Configurable profile, catalog & region examples
 │   └── scripts/
@@ -362,7 +421,7 @@ leads-hunter-skill/
 └── tests/
     ├── test_engine.py                     # Core engine & CLI unit tests
     ├── test_installer.py                  # Python & Node installer tests
-    └── test_hygiene.py                    # Frontmatter, JSON, LF & secret-hygiene tests
+    └── test_hygiene.py                    # Manifest, frontmatter, JSON, LF & secret-hygiene tests
 ```
 
 ---
@@ -389,7 +448,7 @@ See [`SECURITY.md`](./SECURITY.md) and [`skills/leads-hunter/references/complian
 In many regions, OpenStreetMap leaves the `website` tag blank even when a business has a live site. Marking every blank OSM entry as `no_website (+45)` would flood your top leads with false positives. Run `enrich --google-details` (free tier) or verify top candidates via web search + `verify-lead`, or pass `--trust-osm-no-site` only in cities with dense OSM website coverage.
 
 **Do I need Node.js or `pip`?**
-No. Running the skill requires **only Python 3.10+**. Node.js is optional and only needed if you prefer `npx skills` or `node bin/install.mjs`.
+No. Running the skill requires **only Python 3.10+**. Node.js is optional and only needed if you prefer `npx skills` or `node scripts/install.mjs`.
 
 ---
 

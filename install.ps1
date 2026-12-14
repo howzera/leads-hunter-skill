@@ -60,7 +60,7 @@ function Invoke-InstallerFromRoot {
         exit $LASTEXITCODE
     }
     elseif ($nd) {
-        & $nd.Source (Join-Path $Root "bin\install.mjs") @forward
+        & $nd.Source (Join-Path $Root "scripts\install.mjs") @forward
         exit $LASTEXITCODE
     }
     else {

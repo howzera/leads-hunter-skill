@@ -1,0 +1,10 @@
+interface:
+  display_name: "Leads Hunter"
+  short_description: "Discover, qualify, audit, and score local B2B leads"
+  icon_small: "./assets/logo.svg"
+  icon_large: "./assets/logo.svg"
+  brand_color: "#FF6A3D"
+  default_prompt: "Use $leads-hunter to sweep, qualify, audit, and score local independent businesses in my target city."
+
+policy:
+  allow_implicit_invocation: true
